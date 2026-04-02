@@ -14,14 +14,18 @@
      </a>
 
      <div class="nav-search">
+      <form id="movie-searcher">
        <label class="sr-only" for="searchInput">Search movies</label>
        <input
          type="text"
          id="searchInput"
          class="search"
          placeholder="Search movies, actors, or genres..."
+         autocomplete="on"
        >
-       <button type="submit" id="searchbtn" onclick="handleSearch(event)"> Search </button>
+      </form>
+       
+       
      </div>
 
      <div class="nav-actions">

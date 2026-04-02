@@ -1,40 +1,44 @@
 const API_KEY = "50a91e23";
-async function getMovies(query) {
-    const x = await
-    fetch(`https://www.omdbapi.com/?s=${query}&apikey=${API_KEY}`);
-    const data = await x.json();
-    return data.Search;
+async function GetMovies(query) {
+    try {
+        const response = await fetch(`https://www.omdbapi.com/?s=${encodeURIComponent(query)}&apikey=${API_KEY}`);
+        return data.Search;
+    } catch (error) {
+        console.error("Error fetching movies:", error);
+        alert("An error occurred while fetching movies. Please check your connection or API key and try again later.");
+        return null;
+    }
 }
 
-function displayMovies(movies) {
-    const container = document.getElementById('movieContainer');
-    container.innerHTML = "";
-    if (!movies) {
-        container.innerHTML = "<p> No movies found. </p>";
-         return;
-    } 
-   
+function DisplayMovies(movies) {
+    const MovieContainer = document.getElementById('movieContainer');
+    MovieContainer.innerHTML = "";
+    if (movies == undefined ) {
+        MovieContainer.innerHTML = "<p> Something went wrong. Please check your connection. </p>"
+    }
    movies.forEach(movie => {
     const div = document.createElement("div");
     div.classList.add("movie");
     div.innerHTML = `
-        <img src="${movie.Poster !== "N/A" ? movie.Poster : ""}" alt="${movie.Title}">
+        <img src="${movie.Poster !== "N/A" ? movie.Poster : "https://via.placeholder.com/300?text=No+Image"}" alt="${movie.Title}">
         <h3>${movie.Title}</h3>
         <p>${movie.Year}</p>
     `;
-    container.appendChild(div);
+    MovieContainer.appendChild(div);
 }); 
 }
 
 
-async function searchMovies(query) {
-    const movies = await getMovies(query);
-    displayMovies(movies);
+async function SearchMovies(query) {
+    const container = document.getElementById('movieContainer');
+    const movies = await GetMovies(query);
 }
-function handleSearch(event) {
+async function HandleSearch(event) {
     event.preventDefault();
-    const query = document.querySelector(".search").value;
-    searchMovies(query);
+    const SearchInput = document.querySelector("#searchInput");
+    const query = SearchInput.value.trim();
+    SearchMovies(query);
+    SearchInput.value = "";
 }
-const submitButton = document.querySelector("button[type='submit']");
-submitButton.addEventListener("submit", handleSearch);
+const MovieForm = document.querySelector("#movie-searcher");
+MovieForm.addEventListener("submit", HandleSearch);
